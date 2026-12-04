@@ -106,8 +106,8 @@
     }
   },
   "LANDING": {
-    "HERO_TITLE": "Vaš online market",
-    "HERO_DESCRIPTION": "Pregledajte ponudu, dodajte proizvode u korpu i naručite u nekoliko koraka. Cijene možete vidjeti i u drugim valutama.",
+    "HERO_TITLE": "GameFest – gaming festival",
+    "HERO_DESCRIPTION": "Višednevni gaming festival: turniri, gostovanja i festivalski merch. Kupite ulaznice online i uđite na festival uz QR kod.",
     "BROWSE_PRODUCTS": "Pregledaj proizvode",
     "STATS_PRODUCTS": "{{count}} proizvoda",
     "STATS_CATEGORIES": "{{count}} kategorija",
