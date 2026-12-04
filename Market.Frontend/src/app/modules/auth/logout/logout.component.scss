@@ -14,7 +14,7 @@
     position: absolute;
     width: 500px;
     height: 500px;
-    background: radial-gradient(circle, rgba(66, 165, 245, 0.1) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(47, 95, 168, 0.1) 0%, transparent 70%);
     top: -250px;
     right: -250px;
     border-radius: 50%;
@@ -39,7 +39,7 @@
   background: rgba(255, 255, 255, 0.98);
   backdrop-filter: blur(20px);
   border-radius: 20px;
-  box-shadow: 0 8px 32px rgba(66, 165, 245, 0.2), 0 2px 8px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 8px 32px rgba(47, 95, 168, 0.2), 0 2px 8px rgba(0, 0, 0, 0.05);
   border: 1px solid rgba(144, 202, 249, 0.3);
   overflow: hidden;
   position: relative;
@@ -48,11 +48,11 @@
 
   &:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 40px rgba(66, 165, 245, 0.25), 0 4px 12px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 12px 40px rgba(47, 95, 168, 0.25), 0 4px 12px rgba(0, 0, 0, 0.08);
   }
 
   mat-card-header {
-    background: linear-gradient(135deg, #42a5f5 0%, #64b5f6 100%);
+    background: linear-gradient(135deg, #2f5fa8 0%, #2f5fa8 100%);
     margin: 0;
     padding: 32px 24px;
     border-radius: 0;
@@ -148,7 +148,7 @@
     border-radius: 4px;
 
     ::ng-deep .mat-progress-bar-fill::after {
-      background-color: #42a5f5;
+      background-color: #2f5fa8;
     }
 
     ::ng-deep .mat-progress-bar-buffer {
@@ -173,7 +173,7 @@
       font-size: 20px;
       width: 20px;
       height: 20px;
-      color: #42a5f5;
+      color: #2f5fa8;
     }
 
     span {

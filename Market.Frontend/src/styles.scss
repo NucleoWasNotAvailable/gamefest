@@ -6,15 +6,46 @@
 // custom components at https://material.angular.dev/guide/theming
 @use '@angular/material' as mat;
 
+// ===========================
+// GAMEFEST BRAND COLORS
+// Single place for the app's colors. New components use these variables;
+// the dark theme (#27) will redefine the same variables.
+// ===========================
+:root {
+  --gf-primary: #123a7a;        // dark blue: headers, primary buttons
+  --gf-primary-dark: #0b2350;   // text on accent, hover
+  --gf-primary-light: #2f5fa8;  // secondary blue
+  --gf-accent: #3dff7a;         // neon green: main call to action, highlights
+  --gf-on-accent: #0b2350;      // text on neon green
+  --gf-surface: #ffffff;
+  --gf-text: #1a2433;
+  --gf-text-muted: #5b6b80;
+  --gf-border: #d5dde8;
+  --gf-font-display: 'Anton', 'Arial Narrow', sans-serif;
+}
+
 html {
   @include mat.theme((
     color: (
-      primary: mat.$azure-palette,
-      tertiary: mat.$blue-palette,
+      primary: mat.$blue-palette,
+      tertiary: mat.$spring-green-palette,
     ),
     typography: Roboto,
     density: 0,
   ));
+
+  // Use the exact GameFest blue for Material buttons, checkboxes, focus rings...
+  @include mat.theme-overrides((
+    primary: #123a7a,
+    on-primary: #ffffff,
+  ));
+}
+
+// Display font for page titles (poster style, like real festival sites)
+h1 {
+  font-family: var(--gf-font-display);
+  font-weight: 400;
+  letter-spacing: 0.5px;
 }
 
 body {
