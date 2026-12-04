@@ -1,10 +1,10 @@
 @use 'sass:color';
 
 // Colors
-$primary-color: #4976b5;
-$primary-light: #6b92c9;
-$primary-dark: #365a8f;
-$accent-color: #5b9bd5;
+$primary-color: #123a7a;
+$primary-light: #2f5fa8;
+$primary-dark: #0b2350;
+$accent-color: #2f5fa8;
 $success-color: #66bb6a;
 $error-color: #ef5350;
 $warning-color: #ffa726;
@@ -29,7 +29,7 @@ $sidebar-width: 280px;
     width: $sidebar-width;
     background: $sidebar-bg;
     border-right: 1px solid $border-color;
-    box-shadow: 4px 0 16px rgba(73, 118, 181, 0.08);
+    box-shadow: 4px 0 16px rgba(18, 58, 122, 0.08);
     display: flex;
     flex-direction: column;
 
@@ -356,7 +356,7 @@ $sidebar-width: 280px;
 .mat-mdc-menu-panel {
   max-width: 240px !important;
   border-radius: 12px !important;
-  box-shadow: 0 8px 24px rgba(73, 118, 181, 0.15) !important;
+  box-shadow: 0 8px 24px rgba(18, 58, 122, 0.15) !important;
 
   .mat-mdc-menu-content {
     padding: 8px !important;
@@ -500,21 +500,35 @@ $sidebar-width: 280px;
         a[mat-list-item] {
           color: #e4e7eb;
 
+          // Light text and icons on the dark sidebar (Material's default label color is dark)
+          span[matListItemTitle] {
+            color: #e4e7eb;
+          }
+
+          mat-icon[matListItemIcon] {
+            color: #aab4c3;
+          }
+
           &:hover:not(.active) {
             background-color: #2d3548;
+
+            mat-icon[matListItemIcon] {
+              color: #ffffff;
+            }
           }
 
           &.active {
-            background: linear-gradient(
-              135deg,
-              rgba($primary-color, 0.25) 0%,
-              rgba($accent-color, 0.15) 100%
-            );
+            background: rgba(61, 255, 122, 0.12);
+
+            span[matListItemTitle],
+            mat-icon[matListItemIcon] {
+              color: #3dff7a; // GameFest neon green for the selected item
+            }
           }
         }
 
         .nav-section-title {
-          color: #8891a0;
+          color: #aab4c3;
         }
       }
     }

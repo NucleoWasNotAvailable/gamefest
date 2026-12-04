@@ -2,10 +2,10 @@
 @use '../../../shared/styles/order-status';
 
 // Main colors
-$primary-color: #4976b5;
-$primary-light: #6b96d1;
-$primary-lighter: #e8f0f9;
-$primary-dark: #3a5e91;
+$primary-color: #123a7a;
+$primary-light: #2f5fa8;
+$primary-lighter: #e7edf7;
+$primary-dark: #0b2350;
 
 $text-primary: #2c3e50;
 $text-secondary: #546e7a;
@@ -14,8 +14,8 @@ $text-muted: #90a4ae;
 $success-color: #66bb6a;
 $error-color: #ef5350;
 
-$border-color: rgba(73, 118, 181, 0.15);
-$hover-bg: rgba(73, 118, 181, 0.04);
+$border-color: rgba(18, 58, 122, 0.15);
+$hover-bg: rgba(18, 58, 122, 0.04);
 
 // ============================================================
 // DIALOG CONTAINER
@@ -231,7 +231,7 @@ $hover-bg: rgba(73, 118, 181, 0.04);
 // INFO CARDS
 // ============================================================
 .info-card {
-  box-shadow: 0 2px 8px rgba(73, 118, 181, 0.08);
+  box-shadow: 0 2px 8px rgba(18, 58, 122, 0.08);
   border: 1px solid $border-color;
   border-radius: 12px;
 
