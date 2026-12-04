@@ -106,8 +106,8 @@
     }
   },
   "LANDING": {
-    "HERO_TITLE": "Your online market",
-    "HERO_DESCRIPTION": "Browse our products, add them to your cart and order in a few steps. Prices can also be shown in other currencies.",
+    "HERO_TITLE": "GameFest – gaming festival",
+    "HERO_DESCRIPTION": "A multi-day gaming festival: tournaments, guest appearances and festival merch. Buy tickets online and enter the festival with a QR code.",
     "BROWSE_PRODUCTS": "Browse products",
     "STATS_PRODUCTS": "{{count}} products",
     "STATS_CATEGORIES": "{{count}} categories",
