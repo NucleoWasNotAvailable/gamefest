@@ -25,7 +25,6 @@ public partial class DatabaseContext : DbContext, IAppDbContext
 
     public DbSet<TicketEntity> Tickets => Set<TicketEntity>();
     public DbSet<TicketDayEntity> TicketDays => Set<TicketDayEntity>();
-
     private readonly TimeProvider _clock;
     public DatabaseContext(DbContextOptions<DatabaseContext> options, TimeProvider clock) : base(options)
     {

@@ -10,6 +10,5 @@ namespace Market.Domain.Entities.Ticket
         Active = 2,
         Expired = 3,
         Cancelled = 4
-
     }
 }

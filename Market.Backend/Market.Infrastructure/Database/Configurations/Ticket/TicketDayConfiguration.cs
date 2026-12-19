@@ -28,7 +28,6 @@ namespace Market.Infrastructure.Database.Configurations.Ticket
                 .HasIndex(x => new { x.TicketId, x.FestivalDayId })
                 .IsUnique()
                 .HasFilter("[IsDeleted]=0");
-
         }
     }
 }
