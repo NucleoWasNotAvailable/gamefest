@@ -1,4 +1,5 @@
 ﻿using Market.Application.Modules.Ticket.TicketTypes.Commands.Create;
+using Market.Application.Modules.Ticket.TicketTypes.Commands.Delete;
 using Market.Application.Modules.Ticket.TicketTypes.Commands.Update;
 using Market.Application.Modules.Ticket.TicketTypes.Queries.GetById;
 using Market.Shared.Constants;
@@ -31,6 +32,14 @@ namespace Market.API.Controllers
         {
             command.Id = id;
             await sender.Send(command, ct);
+        }
+
+
+        [HttpDelete("{id:int}")]
+        [Authorize(Policy = PolicyNames.Admin)]
+        public async Task Delete(int id, CancellationToken ct)
+        {
+            await sender.Send(new DeleteTicketTypeCommand { Id = id }, ct);
         }
     }
 }
