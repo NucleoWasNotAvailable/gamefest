@@ -4,9 +4,7 @@
     {
         public string? Search { get; init; }
         public bool? IsEnabled { get; init; }
-
         public string? SortBy { get; init; }
-
         public bool SortDescending { get; init; }
     }
 }
