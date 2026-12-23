@@ -1,0 +1,134 @@
+<div class="container">
+  <!-- Header: title, search, filter, new button -->
+  <div class="header-card">
+    <div class="header-card-content">
+      <div class="title-section">
+        <div class="title-icon">
+          <mat-icon>confirmation_number</mat-icon>
+        </div>
+        <h1>{{ 'TICKET_TYPES.TITLE' | translate }}</h1>
+      </div>
+
+      <div class="actions-container">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic" class="search-field">
+          <mat-label>{{ 'TICKET_TYPES.SEARCH' | translate }}</mat-label>
+          <input matInput type="search" [formControl]="searchControl" autocomplete="off" />
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" subscriptSizing="dynamic" class="filter-field">
+          <mat-label>{{ 'COMMON.STATUS' | translate }}</mat-label>
+          <mat-select [formControl]="enabledControl">
+            <mat-option [value]="null">{{ 'COMMON.ALL' | translate }}</mat-option>
+            <mat-option [value]="true">{{ 'TICKET_TYPES.ENABLED' | translate }}</mat-option>
+            <mat-option [value]="false">{{ 'TICKET_TYPES.DISABLED' | translate }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" (click)="onCreate()" class="add-button">
+          <mat-icon>add</mat-icon>
+          <span>{{ 'TICKET_TYPES.NEW' | translate }}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  @if (isLoading) {
+    <div class="loading-container">
+      <mat-spinner diameter="48" color="primary"></mat-spinner>
+    </div>
+  } @else if (errorMessage) {
+    <div class="error-container">
+      <mat-icon>error_outline</mat-icon>
+      <p>{{ errorMessage }}</p>
+    </div>
+  } @else {
+    <div class="table-card">
+      <!-- mat-sort-header id = column name sent to the backend as SortBy -->
+      <table
+        mat-table
+        [dataSource]="items"
+        matSort
+        matSortDisableClear
+        [matSortActive]="request.sortBy"
+        [matSortDirection]="request.sortDescending ? 'desc' : 'asc'"
+        (matSortChange)="onSortChange($event)"
+      >
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'COMMON.NAME' | translate }}</th>
+          <td mat-cell *matCellDef="let ticketType">{{ ticketType.name }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="description">
+          <th mat-header-cell *matHeaderCellDef>{{ 'COMMON.DESCRIPTION' | translate }}</th>
+          <td mat-cell *matCellDef="let ticketType">{{ ticketType.description || '-' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="validDays">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>
+            {{ 'TICKET_TYPES.VALID_DAYS' | translate }}
+          </th>
+          <td mat-cell *matCellDef="let ticketType">{{ ticketType.validDays }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="isEnabled">
+          <th mat-header-cell *matHeaderCellDef>{{ 'COMMON.STATUS' | translate }}</th>
+          <td mat-cell *matCellDef="let ticketType">
+            <mat-slide-toggle
+              [checked]="ticketType.isEnabled"
+              (change)="onToggleStatus(ticketType)"
+              color="primary"
+              class="status-toggle"
+            >
+              <span class="status-label" [class.enabled]="ticketType.isEnabled">
+                {{ (ticketType.isEnabled ? 'TICKET_TYPES.ENABLED' : 'TICKET_TYPES.DISABLED') | translate }}
+              </span>
+            </mat-slide-toggle>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>{{ 'COMMON.ACTIONS' | translate }}</th>
+          <td mat-cell *matCellDef="let ticketType">
+            <div class="action-buttons">
+              <button
+                mat-icon-button
+                (click)="onEdit(ticketType)"
+                [matTooltip]="'COMMON.EDIT' | translate"
+                [attr.aria-label]="'COMMON.EDIT' | translate"
+                class="action-btn edit-btn"
+              >
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button
+                mat-icon-button
+                (click)="onDelete(ticketType)"
+                [matTooltip]="'COMMON.DELETE' | translate"
+                [attr.aria-label]="'COMMON.DELETE' | translate"
+                class="action-btn delete-btn"
+              >
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns" class="data-row"></tr>
+
+        <tr class="mat-row no-data-row" *matNoDataRow>
+          <td class="mat-cell" [attr.colspan]="displayedColumns.length">
+            <div class="no-data-content">
+              <mat-icon>inbox</mat-icon>
+              <p>{{ 'TICKET_TYPES.NO_DATA' | translate }}</p>
+            </div>
+          </td>
+        </tr>
+      </table>
+
+      <div class="paginator-wrapper">
+        <app-fit-paginator-bar [vm]="this"></app-fit-paginator-bar>
+      </div>
+    </div>
+  }
+</div>

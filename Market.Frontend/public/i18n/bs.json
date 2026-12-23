@@ -226,6 +226,7 @@
     "MENU": {
       "CATALOG": "KATALOG",
       "FESTIVAL_DAYS": "Dani festivala",
+      "TICKET_TYPES": "Tipovi ulaznica",
       "CATEGORIES": "Kategorije Proizvoda",
       "PRODUCTS": "Proizvodi",
       "ORDERS_SECTION": "NARUDŽBE",
@@ -397,6 +398,30 @@
       "SORT_ORDER": "Redoslijed",
       "SORT_ORDER_HINT": "Manji broj se prikazuje prije",
       "IS_ACTIVE": "Aktivna (prikazuje se na početnoj stranici)"
+    }
+  },
+  "TICKET_TYPES": {
+    "TITLE": "Tipovi ulaznica",
+    "SEARCH": "Pretraži po nazivu",
+    "NEW": "Novi tip",
+    "VALID_DAYS": "Broj dana",
+    "ENABLED": "Aktivan",
+    "DISABLED": "Neaktivan",
+    "NO_DATA": "Nema tipova ulaznica za prikaz",
+    "FORM": {
+      "CREATE_TITLE": "Novi tip ulaznice",
+      "EDIT_TITLE": "Izmjena tipa ulaznice",
+      "NAME": "Naziv",
+      "DESCRIPTION": "Opis",
+      "VALID_DAYS": "Broj dana važenja",
+      "IS_ENABLED": "Aktivan (u prodaji)"
+    },
+    "MESSAGES": {
+      "CREATED": "Tip ulaznice je dodan.",
+      "UPDATED": "Tip ulaznice je izmijenjen.",
+      "DELETED": "Tip ulaznice je obrisan.",
+      "ENABLED": "Tip ulaznice \"{{name}}\" je uključen.",
+      "DISABLED": "Tip ulaznice \"{{name}}\" je isključen."
     }
   },
   "ORDERS": {
