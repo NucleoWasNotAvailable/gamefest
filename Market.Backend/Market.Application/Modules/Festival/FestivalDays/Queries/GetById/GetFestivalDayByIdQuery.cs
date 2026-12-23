@@ -1,6 +1,4 @@
-﻿
-
-namespace Market.Application.Modules.Festival.FestivalDays.Queries.GetById;
+﻿namespace Market.Application.Modules.Festival.FestivalDays.Queries.GetById;
 
     public class GetFestivalDayByIdQuery : IRequest<GetFestivalDayByIdQueryDto>
     {

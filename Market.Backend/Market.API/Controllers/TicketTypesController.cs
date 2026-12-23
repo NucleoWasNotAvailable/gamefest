@@ -1,5 +1,5 @@
-﻿using Market.Application.Modules.Festival.FestivalDays.Commands.Create;
-using Market.Application.Modules.Ticket.TicketTypes.Commands.Create;
+﻿using Market.Application.Modules.Ticket.TicketTypes.Commands.Create;
+using Market.Application.Modules.Ticket.TicketTypes.Queries.GetById;
 using Market.Shared.Constants;
 
 namespace Market.API.Controllers
@@ -14,7 +14,14 @@ namespace Market.API.Controllers
         public async Task<ActionResult<int>> CreateTicketType(CreateTicketTypeCommand command, CancellationToken ct)
         {
             int id = await sender.Send(command, ct);
-            return Ok(new { id });
+            return CreatedAtAction(nameof(GetById), new { id }, new { id });
+        }
+
+        [HttpGet("{id:int}")]
+        public async Task<GetTicketTypeByIdQueryDto> GetById(int id, CancellationToken ct)
+        {
+            var ticketType = await sender.Send(new GetTicketTypeByIdQuery { Id = id }, ct);
+            return ticketType;
         }
     }
 }

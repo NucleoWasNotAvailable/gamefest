@@ -16,7 +16,7 @@ namespace Market.Application.Modules.Ticket.TicketTypes.Commands.Create
             .WithMessage($"Opis karte moze imati najvise {TicketTypeEntity.Constraints.DescriptionMaxLength} znakova!");
 
             RuleFor(x => x.ValidDays)
-	    .GreaterThanOrEqualTo(TicketTypeEntity.Constraints.MinValidDays).WithMessage($"Broj dana karte mora biti najmanje {TicketTypeEntity.Constraints.MinValidDays} dana");
+            .GreaterThanOrEqualTo(TicketTypeEntity.Constraints.MinValidDays).WithMessage($"Broj dana karte mora biti najmanje {TicketTypeEntity.Constraints.MinValidDays} dana");
         }
     }
 }
