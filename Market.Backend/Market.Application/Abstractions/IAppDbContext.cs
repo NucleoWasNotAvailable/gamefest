@@ -12,6 +12,7 @@ public interface IAppDbContext
     DbSet<ProductCategoryEntity> ProductCategories { get; }
     DbSet<FestivalDayEntity> FestivalDays { get; }
     DbSet<TicketDayEntity> TicketDays { get; }
+    DbSet<TicketTypeEntity> TicketTypes { get; }
     DbSet<TicketEntity> Tickets { get; }
     DbSet<PromotionEntity> Promotions { get; }
     DbSet<MarketUserEntity> Users { get; }

@@ -31,6 +31,11 @@ namespace Market.Infrastructure.Database.Configurations.Ticket
                 .WithMany()
                 .HasForeignKey(x => x.MarketUserId)
                 .OnDelete(DeleteBehavior.Restrict);
+            builder
+                .HasOne(x => x.TicketType)
+                .WithMany()
+                .HasForeignKey(x => x.TicketTypeId)
+                .OnDelete(DeleteBehavior.Restrict);
 
             builder
                 .HasIndex(x => x.QrCode)
