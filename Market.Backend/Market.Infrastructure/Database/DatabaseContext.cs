@@ -2,6 +2,7 @@
 using Market.Domain.Entities.Festival;
 using Market.Domain.Entities.Finance;
 using Market.Domain.Entities.Sales;
+using Market.Domain.Entities.Ticket;
 
 namespace Market.Infrastructure.Database;
 
@@ -21,6 +22,9 @@ public partial class DatabaseContext : DbContext, IAppDbContext
     public DbSet<ExchangeRateEntity> ExchangeRates => Set<ExchangeRateEntity>();
 
     public DbSet<FestivalDayEntity> FestivalDays => Set<FestivalDayEntity>();
+
+    public DbSet<TicketEntity> Tickets => Set<TicketEntity>();
+    public DbSet<TicketDayEntity> TicketDays => Set<TicketDayEntity>();
     private readonly TimeProvider _clock;
     public DatabaseContext(DbContextOptions<DatabaseContext> options, TimeProvider clock) : base(options)
     {
