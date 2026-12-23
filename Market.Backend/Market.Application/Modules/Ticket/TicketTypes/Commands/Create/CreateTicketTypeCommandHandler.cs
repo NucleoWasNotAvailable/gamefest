@@ -19,6 +19,7 @@ namespace Market.Application.Modules.Ticket.TicketTypes.Commands.Create
             {
                 throw new MarketConflictException($"Karta ne moze trajati duze od festivala. Moze trajati najvise {brojDana} dana");
             }
+
             
             var ticketType = new TicketTypeEntity
             {

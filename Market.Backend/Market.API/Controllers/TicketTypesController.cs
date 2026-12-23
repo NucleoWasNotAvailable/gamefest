@@ -1,4 +1,5 @@
 ﻿using Market.Application.Modules.Ticket.TicketTypes.Commands.Create;
+using Market.Application.Modules.Ticket.TicketTypes.Commands.Update;
 using Market.Application.Modules.Ticket.TicketTypes.Queries.GetById;
 using Market.Shared.Constants;
 
@@ -22,6 +23,14 @@ namespace Market.API.Controllers
         {
             var ticketType = await sender.Send(new GetTicketTypeByIdQuery { Id = id }, ct);
             return ticketType;
+        }
+
+        [HttpPut("{id:int}")]
+        [Authorize(Policy =PolicyNames.Admin)]
+        public async Task Update(int id, UpdateTicketTypeCommand command, CancellationToken ct)
+        {
+            command.Id = id;
+            await sender.Send(command, ct);
         }
     }
 }
