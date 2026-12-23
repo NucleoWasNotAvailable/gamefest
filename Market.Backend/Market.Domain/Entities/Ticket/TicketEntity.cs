@@ -15,10 +15,11 @@ namespace Market.Domain.Entities.Ticket
         public int? OrderItemId { get; set; }
         public TicketStatus Status { get; set; } = TicketStatus.Reserved;
         public required int MarketUserId { get; set; }
+        public required int TicketTypeId { get; set; }
 
-        // Navigation properties (not database columns)
         public MarketUserEntity? MarketUser { get; set; }
         public OrderItemEntity? OrderItem { get; set; }
+        public TicketTypeEntity? TicketType { get; set; }
         public ICollection<TicketDayEntity> Days { get; private set; } = new List<TicketDayEntity>();
 
         public static class Constraints
