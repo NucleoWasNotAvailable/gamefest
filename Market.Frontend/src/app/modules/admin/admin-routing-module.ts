@@ -15,6 +15,7 @@ import {OrderEditComponent} from './orders/order-edit/order-edit.component';
 import {ExchangeRatesComponent} from './finance/exchange-rates/exchange-rates.component';
 import {unsavedChangesGuard} from '../shared/guards/unsaved-changes.guard';
 import {FestivalDaysComponent} from './festival/festival-days/festival-days.component';
+import {TicketTypesComponent} from './ticket/ticket-types/ticket-types.component';
 
 const routes: Routes = [
   {
@@ -45,6 +46,12 @@ const routes: Routes = [
       {
         path: 'festival-days',
         component: FestivalDaysComponent
+      },
+
+      // TICKET TYPES
+      {
+        path: 'ticket-types',
+        component: TicketTypesComponent,
       },
 
       // PROMOTIONS (baneri na početnoj stranici)

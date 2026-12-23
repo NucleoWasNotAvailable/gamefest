@@ -23,6 +23,8 @@ import { ExchangeRatesComponent } from './finance/exchange-rates/exchange-rates.
 import { AdminSettingsComponent } from './admin-settings/admin-settings.component';
 import { FestivalDaysComponent } from './festival/festival-days/festival-days.component';
 import { FestivalDayUpsertComponent } from './festival/festival-days/festival-day-upsert/festival-day-upsert.component';
+import { TicketTypesComponent } from './ticket/ticket-types/ticket-types.component';
+import { TicketTypeUpsertComponent } from './ticket/ticket-types/ticket-type-upsert/ticket-type-upsert.component';
 
 
 @NgModule({
@@ -45,6 +47,8 @@ import { FestivalDayUpsertComponent } from './festival/festival-days/festival-da
     AdminSettingsComponent,
     FestivalDaysComponent,
     FestivalDayUpsertComponent,
+    TicketTypesComponent,
+    TicketTypeUpsertComponent,
   ],
   imports: [
     AdminRoutingModule,

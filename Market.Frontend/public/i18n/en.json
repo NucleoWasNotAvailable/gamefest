@@ -225,6 +225,7 @@
     "MENU": {
       "CATALOG": "CATALOG",
       "FESTIVAL_DAYS": "Festival days",
+      "TICKET_TYPES": "Ticket types",
       "CATEGORIES": "Product Categories",
       "PRODUCTS": "Products",
       "ORDERS_SECTION": "ORDERS",
@@ -396,6 +397,30 @@
       "SORT_ORDER": "Sort order",
       "SORT_ORDER_HINT": "Lower numbers are shown first",
       "IS_ACTIVE": "Active (shown on the home page)"
+    }
+  },
+  "TICKET_TYPES": {
+    "TITLE": "Ticket types",
+    "SEARCH": "Search by name",
+    "NEW": "New type",
+    "VALID_DAYS": "Days valid",
+    "ENABLED": "Active",
+    "DISABLED": "Inactive",
+    "NO_DATA": "No ticket types to display",
+    "FORM": {
+      "CREATE_TITLE": "New ticket type",
+      "EDIT_TITLE": "Edit ticket type",
+      "NAME": "Name",
+      "DESCRIPTION": "Description",
+      "VALID_DAYS": "Number of valid days",
+      "IS_ENABLED": "Active (on sale)"
+    },
+    "MESSAGES": {
+      "CREATED": "Ticket type added.",
+      "UPDATED": "Ticket type updated.",
+      "DELETED": "Ticket type deleted.",
+      "ENABLED": "Ticket type \"{{name}}\" is now active.",
+      "DISABLED": "Ticket type \"{{name}}\" is now inactive."
     }
   },
   "ORDERS": {
