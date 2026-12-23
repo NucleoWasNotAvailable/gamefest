@@ -15,9 +15,31 @@
             {
                 query = query.Where(x => x.IsEnabled == request.IsEnabled);
             }
+            if(request.SortBy == "validDays")
+            {
+                if (request.SortDescending)
+                {
+                    query = query.OrderByDescending(x => x.ValidDays).ThenBy(x=> x.Name);
+                }
+                else
+                {
+                    query = query.OrderBy(x => x.ValidDays).ThenBy(x=> x.Name);
+                }
+            }
+            else
+            {
+                if (request.SortDescending)
+                {
+                    query = query.OrderByDescending(x => x.Name);
+                }
+                else
+                {
+                    query = query.OrderBy(x => x.Name);
+                }
+            }
+            
 
             var projectedQuery = query
-                .OrderBy(x => x.Name)
                 .Select(x => new ListTicketTypesQueryDto
                 {
                     Id = x.Id,
