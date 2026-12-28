@@ -21,6 +21,5 @@ namespace Market.Domain.Entities.Ticket
             public const int NameMaxLength = 200;
             public const decimal MinPrice = 0.01m;
         }
-
     }
 }
