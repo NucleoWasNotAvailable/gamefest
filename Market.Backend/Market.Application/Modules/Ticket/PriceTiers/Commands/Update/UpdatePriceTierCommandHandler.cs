@@ -7,7 +7,6 @@
         {
             var priceTier = await context.PriceTiers
                 .FirstOrDefaultAsync(x => x.Id == request.Id, ct);
-            var trimName = request.Name.Trim();
 
             if (priceTier == null)
             {
