@@ -226,6 +226,7 @@
       "CATALOG": "CATALOG",
       "FESTIVAL_DAYS": "Festival days",
       "TICKET_TYPES": "Ticket types",
+      "PRICE_TIERS": "Price tiers",
       "CATEGORIES": "Product Categories",
       "PRODUCTS": "Products",
       "ORDERS_SECTION": "ORDERS",
@@ -421,6 +422,26 @@
       "DELETED": "Ticket type deleted.",
       "ENABLED": "Ticket type \"{{name}}\" is now active.",
       "DISABLED": "Ticket type \"{{name}}\" is now inactive."
+    }
+  },
+  "PRICE_TIERS": {
+    "TITLE": "Price tiers",
+    "TICKET_TYPE": "Ticket type",
+    "VALID_FROM": "Valid from",
+    "VALID_TO": "Valid to",
+    "NEW": "New tier",
+    "NO_DATA": "No price tiers to display",
+    "FORM": {
+      "CREATE_TITLE": "New price tier",
+      "EDIT_TITLE": "Edit price tier",
+      "NAME": "Name",
+      "PRICE": "Price (KM)",
+      "PERIOD_ORDER": "\"Valid from\" must not be after \"valid to\""
+    },
+    "MESSAGES": {
+      "CREATED": "Price tier added.",
+      "UPDATED": "Price tier updated.",
+      "DELETED": "Price tier deleted."
     }
   },
   "ORDERS": {

@@ -227,6 +227,7 @@
       "CATALOG": "KATALOG",
       "FESTIVAL_DAYS": "Dani festivala",
       "TICKET_TYPES": "Tipovi ulaznica",
+      "PRICE_TIERS": "Cjenovni razredi",
       "CATEGORIES": "Kategorije Proizvoda",
       "PRODUCTS": "Proizvodi",
       "ORDERS_SECTION": "NARUDŽBE",
@@ -422,6 +423,26 @@
       "DELETED": "Tip ulaznice je obrisan.",
       "ENABLED": "Tip ulaznice \"{{name}}\" je uključen.",
       "DISABLED": "Tip ulaznice \"{{name}}\" je isključen."
+    }
+  },
+  "PRICE_TIERS": {
+    "TITLE": "Cjenovni razredi",
+    "TICKET_TYPE": "Tip ulaznice",
+    "VALID_FROM": "Važi od",
+    "VALID_TO": "Važi do",
+    "NEW": "Novi razred",
+    "NO_DATA": "Nema cjenovnih razreda za prikaz",
+    "FORM": {
+      "CREATE_TITLE": "Novi cjenovni razred",
+      "EDIT_TITLE": "Izmjena cjenovnog razreda",
+      "NAME": "Naziv",
+      "PRICE": "Cijena (KM)",
+      "PERIOD_ORDER": "Datum \"od\" ne smije biti poslije datuma \"do\""
+    },
+    "MESSAGES": {
+      "CREATED": "Cjenovni razred je dodan.",
+      "UPDATED": "Cjenovni razred je izmijenjen.",
+      "DELETED": "Cjenovni razred je obrisan."
     }
   },
   "ORDERS": {

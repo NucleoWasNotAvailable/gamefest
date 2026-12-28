@@ -16,6 +16,7 @@ import {ExchangeRatesComponent} from './finance/exchange-rates/exchange-rates.co
 import {unsavedChangesGuard} from '../shared/guards/unsaved-changes.guard';
 import {FestivalDaysComponent} from './festival/festival-days/festival-days.component';
 import {TicketTypesComponent} from './ticket/ticket-types/ticket-types.component';
+import {PriceTiersComponent} from './ticket/price-tiers/price-tiers.component';
 
 const routes: Routes = [
   {
@@ -52,6 +53,12 @@ const routes: Routes = [
       {
         path: 'ticket-types',
         component: TicketTypesComponent,
+      },
+
+      // PRICE TIERS
+      {
+        path: 'price-tiers',
+        component: PriceTiersComponent,
       },
 
       // PROMOTIONS (baneri na početnoj stranici)

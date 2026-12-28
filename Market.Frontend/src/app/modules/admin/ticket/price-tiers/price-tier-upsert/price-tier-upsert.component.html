@@ -1,0 +1,87 @@
+<h2 mat-dialog-title>
+  {{ (isEditMode ? 'PRICE_TIERS.FORM.EDIT_TITLE' : 'PRICE_TIERS.FORM.CREATE_TITLE') | translate }}
+</h2>
+
+<mat-dialog-content>
+  @if (form) {
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" id="price-tier-form">
+      <!-- Server error (e.g. 409 period overlaps another price tier) -->
+      @if (errorMessage) {
+        <div class="error-banner">
+          <mat-icon>error</mat-icon>
+          <span>{{ errorMessage }}</span>
+        </div>
+      }
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'PRICE_TIERS.TICKET_TYPE' | translate }}</mat-label>
+        <mat-select formControlName="ticketTypeId">
+          @for (ticketType of ticketTypes; track ticketType.id) {
+            <mat-option [value]="ticketType.id">{{ ticketType.name }}</mat-option>
+          }
+        </mat-select>
+        <mat-error><app-fit-field-error [control]="form.controls.ticketTypeId" /></mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'PRICE_TIERS.FORM.NAME' | translate }}</mat-label>
+        <input matInput formControlName="name" autocomplete="off" />
+        <mat-error><app-fit-field-error [control]="form.controls.name" /></mat-error>
+        <mat-hint align="end">
+          {{ form.controls.name.value.length }}/{{ formService.nameMaxLength }}
+        </mat-hint>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'PRICE_TIERS.VALID_FROM' | translate }}</mat-label>
+        <input matInput type="date" formControlName="validFrom" />
+        <mat-error><app-fit-field-error [control]="form.controls.validFrom" /></mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'PRICE_TIERS.VALID_TO' | translate }}</mat-label>
+        <input
+          matInput
+          type="date"
+          formControlName="validTo"
+          [errorStateMatcher]="periodOrderMatcher"
+        />
+        <!-- first the error of the field itself, then the error of the whole form -->
+        <mat-error>
+          <app-fit-field-error
+            [control]="form.controls.validTo.invalid ? form.controls.validTo : form"
+            [messages]="{ periodOrder: 'PRICE_TIERS.FORM.PERIOD_ORDER' }"
+          />
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'PRICE_TIERS.FORM.PRICE' | translate }}</mat-label>
+        <input matInput type="number" step="0.01" formControlName="price" />
+        <mat-error><app-fit-field-error [control]="form.controls.price" /></mat-error>
+      </mat-form-field>
+    </form>
+  }
+
+  @if (isLoading && !form) {
+    <div class="loading-container">
+      <mat-spinner diameter="40"></mat-spinner>
+      <p>{{ 'COMMON.LOADING' | translate }}</p>
+    </div>
+  }
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="onCancel()" [disabled]="isLoading">
+    {{ 'COMMON.CANCEL' | translate }}
+  </button>
+  <button
+    mat-raised-button
+    color="primary"
+    type="submit"
+    form="price-tier-form"
+    [disabled]="!form || form.invalid || isLoading"
+  >
+    {{ 'COMMON.SAVE' | translate }}
+  </button>
+</mat-dialog-actions>
