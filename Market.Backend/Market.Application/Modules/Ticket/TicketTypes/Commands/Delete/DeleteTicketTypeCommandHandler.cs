@@ -18,6 +18,10 @@
             {
                 throw new MarketConflictException($"Tip karte {ticketType.Name} ima izdate karte i ne moze se obrisati. Mozete ga samo iskljuciti.");
             }
+            if (await context.PriceTiers.AnyAsync(x => x.TicketTypeId == request.Id, ct))
+            {
+                throw new MarketConflictException($"Ulaznica vec ima cjenovni rang, treba prvo obrisati cjenovni rang");
+            }
 
             context.TicketTypes.Remove(ticketType);
             await context.SaveChangesAsync(ct);
