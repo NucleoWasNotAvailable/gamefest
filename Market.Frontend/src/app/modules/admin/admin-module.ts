@@ -25,6 +25,8 @@ import { FestivalDaysComponent } from './festival/festival-days/festival-days.co
 import { FestivalDayUpsertComponent } from './festival/festival-days/festival-day-upsert/festival-day-upsert.component';
 import { TicketTypesComponent } from './ticket/ticket-types/ticket-types.component';
 import { TicketTypeUpsertComponent } from './ticket/ticket-types/ticket-type-upsert/ticket-type-upsert.component';
+import { PriceTiersComponent } from './ticket/price-tiers/price-tiers.component';
+import { PriceTierUpsertComponent } from './ticket/price-tiers/price-tier-upsert/price-tier-upsert.component';
 
 
 @NgModule({
@@ -49,6 +51,8 @@ import { TicketTypeUpsertComponent } from './ticket/ticket-types/ticket-type-ups
     FestivalDayUpsertComponent,
     TicketTypesComponent,
     TicketTypeUpsertComponent,
+    PriceTiersComponent,
+    PriceTierUpsertComponent,
   ],
   imports: [
     AdminRoutingModule,

@@ -1,0 +1,123 @@
+<div class="container">
+  <!-- Header: title, filter, new button -->
+  <div class="header-card">
+    <div class="header-card-content">
+      <div class="title-section">
+        <div class="title-icon">
+          <mat-icon>sell</mat-icon>
+        </div>
+        <h1>{{ 'PRICE_TIERS.TITLE' | translate }}</h1>
+      </div>
+
+      <div class="actions-container">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic" class="filter-field">
+          <mat-label>{{ 'PRICE_TIERS.TICKET_TYPE' | translate }}</mat-label>
+          <mat-select [formControl]="ticketTypeControl">
+            <mat-option [value]="null">{{ 'COMMON.ALL' | translate }}</mat-option>
+            @for (ticketType of ticketTypes; track ticketType.id) {
+              <mat-option [value]="ticketType.id">{{ ticketType.name }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" (click)="onCreate()" class="add-button">
+          <mat-icon>add</mat-icon>
+          <span>{{ 'PRICE_TIERS.NEW' | translate }}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  @if (isLoading) {
+    <div class="loading-container">
+      <mat-spinner diameter="48" color="primary"></mat-spinner>
+    </div>
+  } @else if (errorMessage) {
+    <div class="error-container">
+      <mat-icon>error_outline</mat-icon>
+      <p>{{ errorMessage }}</p>
+    </div>
+  } @else {
+    <div class="table-card">
+      <!-- mat-sort-header id = column name sent to the backend as SortBy -->
+      <table
+        mat-table
+        [dataSource]="items"
+        matSort
+        matSortDisableClear
+        [matSortActive]="request.sortBy"
+        [matSortDirection]="request.sortDescending ? 'desc' : 'asc'"
+        (matSortChange)="onSortChange($event)"
+      >
+        <ng-container matColumnDef="ticketType">
+          <th mat-header-cell *matHeaderCellDef>{{ 'PRICE_TIERS.TICKET_TYPE' | translate }}</th>
+          <td mat-cell *matCellDef="let priceTier">{{ priceTier.ticketTypeName }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="name">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'COMMON.NAME' | translate }}</th>
+          <td mat-cell *matCellDef="let priceTier">{{ priceTier.name }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="validFrom">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>
+            {{ 'PRICE_TIERS.VALID_FROM' | translate }}
+          </th>
+          <td mat-cell *matCellDef="let priceTier">{{ priceTier.validFrom | date: 'dd.MM.yyyy.' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="validTo">
+          <th mat-header-cell *matHeaderCellDef>{{ 'PRICE_TIERS.VALID_TO' | translate }}</th>
+          <td mat-cell *matCellDef="let priceTier">{{ priceTier.validTo | date: 'dd.MM.yyyy.' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="price">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'COMMON.PRICE' | translate }}</th>
+          <td mat-cell *matCellDef="let priceTier">{{ priceTier.price | currency: 'BAM' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>{{ 'COMMON.ACTIONS' | translate }}</th>
+          <td mat-cell *matCellDef="let priceTier">
+            <div class="action-buttons">
+              <button
+                mat-icon-button
+                (click)="onEdit(priceTier)"
+                [matTooltip]="'COMMON.EDIT' | translate"
+                [attr.aria-label]="'COMMON.EDIT' | translate"
+                class="action-btn edit-btn"
+              >
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button
+                mat-icon-button
+                (click)="onDelete(priceTier)"
+                [matTooltip]="'COMMON.DELETE' | translate"
+                [attr.aria-label]="'COMMON.DELETE' | translate"
+                class="action-btn delete-btn"
+              >
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns" class="data-row"></tr>
+
+        <tr class="mat-row no-data-row" *matNoDataRow>
+          <td class="mat-cell" [attr.colspan]="displayedColumns.length">
+            <div class="no-data-content">
+              <mat-icon>inbox</mat-icon>
+              <p>{{ 'PRICE_TIERS.NO_DATA' | translate }}</p>
+            </div>
+          </td>
+        </tr>
+      </table>
+
+      <div class="paginator-wrapper">
+        <app-fit-paginator-bar [vm]="this"></app-fit-paginator-bar>
+      </div>
+    </div>
+  }
+</div>
